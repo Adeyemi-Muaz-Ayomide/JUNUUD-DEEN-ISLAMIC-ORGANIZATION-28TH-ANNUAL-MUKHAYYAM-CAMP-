@@ -1,5 +1,6 @@
-import { CATEGORY_LABELS, EARLY_BIRD_ENDS, PRICES, currentTier, naira, quote } from '/lib/pricing.js';
+// import { CATEGORY_LABELS, EARLY_BIRD_ENDS, PRICES, currentTier, naira, quote } from '/lib/pricing.js';
 import { MAX_PARTICIPANTS, validateParticipant } from '/lib/validation.js';
+import { CATEGORY_LABELS, EARLY_BIRD_ENDS, FLASH_SALE_END, FLASH_SALE_START, PRICES, currentTier, isFlashSale, naira, quote } from '/lib/pricing.js';
 
 const FIELDS = [
   'first_name', 'last_name', 'email', 'phone', 'gender', 'category',
@@ -15,6 +16,17 @@ const formError = document.getElementById('form-error');
 
 // ---------- Fees & early-bird banner ----------
 const tier = currentTier();
+const flash = isFlashSale();
+const saleEnds = flash ? FLASH_SALE_END : EARLY_BIRD_ENDS;
+if (flash) {
+  document.body.classList.add('is-flash');
+  document.getElementById('flash-badge').hidden = false;
+  document.getElementById('headline').textContent = 'Early Bird Price Is Back!';
+  document.querySelector('.countdown-label').textContent = 'Flash sale ends in';
+  document.querySelector('.countdown-date').textContent = 'Sunday, 20th December 2026 · 12:00 PM';
+  document.getElementById('fees-label').textContent = '24-Hour Flash Sale Camp Fee';
+  document.getElementById('fees-note').textContent = 'Flash sale ends Sunday, 20th December 2026, 12:00 PM.';
+}
 document.getElementById('price-adult').textContent = naira(PRICES[tier].adult);
 document.getElementById('price-others').textContent = naira(PRICES[tier].others);
 if (tier === 'regular') {
@@ -27,6 +39,12 @@ if (tier === 'regular') {
   startCountdown();
 }
 
+
+// If the page is opened before the flash sale starts, switch to it automatically.
+if (Date.now() < FLASH_SALE_START) {
+  setTimeout(() => location.reload(), FLASH_SALE_START - Date.now() + 1000);
+}
+
 // Live countdown to the end of the early-bird period.
 function startCountdown() {
   const box = document.getElementById('countdown');
@@ -35,7 +53,8 @@ function startCountdown() {
   box.hidden = false;
 
   function tick() {
-    const left = EARLY_BIRD_ENDS - Date.now();
+    // const left = EARLY_BIRD_ENDS - Date.now();
+    const left = saleEnds - Date.now();
     if (left <= 0) {
       // Early bird is over: reload so regular prices show.
       clearInterval(timer);

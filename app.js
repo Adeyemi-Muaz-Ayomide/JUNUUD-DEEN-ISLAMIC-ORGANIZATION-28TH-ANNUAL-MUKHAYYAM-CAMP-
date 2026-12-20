@@ -23,9 +23,11 @@ if (flash) {
   document.getElementById('flash-badge').hidden = false;
   document.getElementById('headline').textContent = 'Early Bird Price Is Back!';
   document.querySelector('.countdown-label').textContent = 'Flash sale ends in';
-  document.querySelector('.countdown-date').textContent = 'Sunday, 20th December 2026 · 12:00 PM';
+  // document.querySelector('.countdown-date').textContent = 'Sunday, 20th December 2026 · 12:00 PM';
+  document.querySelector('.countdown-date').textContent = 'Monday, 21st December 2026 · 1:00 AM';
   document.getElementById('fees-label').textContent = '24-Hour Flash Sale Camp Fee';
-  document.getElementById('fees-note').textContent = 'Flash sale ends Sunday, 20th December 2026, 12:00 PM.';
+  // document.getElementById('fees-note').textContent = 'Flash sale ends Sunday, 20th December 2026, 12:00 PM.';
+  document.getElementById('fees-note').textContent = 'Flash sale ends Monday, 21st December 2026, 1:00 AM.';
 }
 document.getElementById('price-adult').textContent = naira(PRICES[tier].adult);
 document.getElementById('price-others').textContent = naira(PRICES[tier].others);
